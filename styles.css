@@ -1,0 +1,1122 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* BOOT SCREEN - makes u feel like ur in 2005 */
+#boot-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(#245edc, #1e4ec9);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  transition: opacity 1s ease;
+}
+
+.boot-logo {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.boot-logo h1 {
+  font-size: 80px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.boot-footer {
+  position: absolute;
+  bottom: 30px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.boot-progress {
+  width: 300px;
+  height: 20px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 20px;
+}
+
+.boot-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #5cb3ff, #0078d7);
+  border-radius: 10px;
+  transition: width 0.5s ease;
+}
+
+.boot-message {
+  margin-top: 20px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* DESKTOP - where the magic happens */
+#desktop {
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(#1a3d6f, #0f1f3a);
+  position: relative;
+  color: white;
+  padding-bottom: 48px;
+  display: none;
+  cursor: default;
+  transition: filter 0.3s ease, background 0.3s ease;
+}
+
+/* ICON GRID CONTAINER - FIXED SPACING */
+#icon-grid {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  display: grid;
+  grid-template-columns: repeat(2, 120px);
+  grid-template-rows: repeat(5, 130px);
+  gap: 10px;
+  width: 260px;
+}
+
+/* ICONS - FIXED SELECTION ISSUE */
+.icon {
+  width: 120px;
+  height: 120px;
+  text-align: center;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-size: 44px;
+  padding: 8px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.icon span {
+  display: block;
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.2;
+  word-break: break-word;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.icon:hover {
+  background: rgba(255,255,255,0.15);
+  transform: translateY(-2px);
+}
+
+/* REMOVE TEXT SELECTION ON DESKTOP */
+#desktop * {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* SETTINGS ICON POSITIONED BOTTOM RIGHT */
+#settings-icon {
+  position: absolute;
+  bottom: 100px;
+  right: 30px;
+  width: 120px;
+  height: 120px;
+}
+
+/* ACTIVITIES ICON POSITIONED BOTTOM LEFT */
+#activities-icon {
+  position: absolute;
+  bottom: 100px;
+  left: 30px;
+  width: 120px;
+  height: 120px;
+}
+
+/* WINDOWS - the things that pop up */
+.window {
+  background: #e0e0e0;
+  color: black;
+  border: 3px solid #000;
+  position: absolute;
+  display: none;
+  box-shadow: 5px 5px 15px rgba(0,0,0,0.3);
+  z-index: 100;
+  cursor: default;
+  transition: all 0.3s ease;
+}
+
+/* ACTIVITIES FOLDER WINDOW */
+#activities-folder {
+  width: 500px;
+  min-width: 500px;
+  min-height: 400px;
+  top: 100px;
+  left: 200px;
+}
+
+/* GALLERY WINDOW - FREE POSITIONING */
+#gallery {
+  width: 800px;
+  min-width: 600px;
+  min-height: 400px;
+  top: 100px;
+  left: 200px;
+}
+
+/* OTHER WINDOWS */
+#about, #resume, #education, #links, #faq {
+  width: 540px;
+  top: 120px;
+  left: 200px;
+}
+
+/* PAINT WINDOW */
+#paint {
+  width: 700px;
+  top: 100px;
+  left: 150px;
+}
+
+/* SETTINGS WINDOW */
+#settings {
+  width: 500px;
+  top: 100px;
+  left: 200px;
+}
+
+/* CHEESE TAC TOE WINDOW */
+#cheesetactoe-game {
+  width: 580px;
+  min-height: 650px;
+  top: 50px;
+  left: 200px;
+  background: #fafad2;
+}
+
+.title-bar {
+  background: linear-gradient(90deg, #0a246a, #1e40af);
+  color: white;
+  padding: 8px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: move;
+  font-size: 18px;
+  font-weight: bold;
+  border-bottom: 2px solid #000;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.title-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+.title-buttons button {
+  width: 28px;
+  height: 28px;
+  border: 2px solid #000;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 14px;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.min-btn { 
+  background: #c0c0c0;
+}
+.min-btn:hover { 
+  background: #d0d0d0;
+}
+
+.close-btn { 
+  background: #c42b1c;
+  color: white; 
+}
+.close-btn:hover { 
+  background: #e04132;
+}
+
+.content {
+  padding: 20px;
+  font-size: 17px;
+  line-height: 1.7;
+  background: white;
+  min-height: 300px;
+  cursor: default;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* SETTINGS WINDOW STYLES */
+.settings-content {
+  padding: 20px;
+}
+
+.settings-section {
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #ccc;
+}
+
+.settings-section h3 {
+  color: #0a246a;
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+.setting-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.setting-label {
+  font-weight: 500;
+  font-size: 16px;
+}
+
+.slider-container {
+  width: 200px;
+}
+
+.slider {
+  width: 100%;
+  height: 8px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: #ddd;
+  border-radius: 4px;
+  outline: none;
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  background: #0a246a;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid #fff;
+  box-shadow: 0 0 5px rgba(0,0,0,0.3);
+}
+
+.value-display {
+  width: 40px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+/* FAQ WINDOW STYLES - SCROLLABLE */
+#faq .content {
+  max-height: 400px;
+  overflow-y: auto;
+  padding-right: 15px;
+}
+
+#faq .content::-webkit-scrollbar {
+  width: 10px;
+}
+
+#faq .content::-webkit-scrollbar-track {
+  background: #f0f0f0;
+}
+
+#faq .content::-webkit-scrollbar-thumb {
+  background: #0a246a;
+  border-radius: 5px;
+}
+
+.faq-item {
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.faq-item:last-child {
+  border-bottom: none;
+}
+
+.faq-question {
+  color: #0a246a;
+  font-weight: bold;
+  margin-bottom: 8px;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.faq-question::before {
+  content: "❓";
+  font-size: 16px;
+}
+
+.faq-answer {
+  color: #333;
+  padding-left: 24px;
+  font-size: 16px;
+}
+
+.faq-answer ul {
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+
+.faq-answer li {
+  margin-bottom: 5px;
+}
+
+/* PAINT WINDOW STYLES - DoodleDo! */
+#paint .content {
+  padding: 10px;
+  background: #f0f0f0;
+  overflow: hidden;
+}
+
+.paint-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 15px;
+  padding: 10px;
+  background: #e0e0e0;
+  border: 2px inset #c0c0c0;
+}
+
+.tool-btn {
+  padding: 8px 12px;
+  background: #f0f0f0;
+  border: 2px outset #c0c0c0;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 80px;
+}
+
+.tool-btn:hover {
+  background: #fff;
+}
+
+.tool-btn.active {
+  border: 2px inset #c0c0c0;
+  background: #c0c0c0;
+}
+
+.tool-slider {
+  width: 120px;
+}
+
+.tool-color {
+  width: 30px;
+  height: 30px;
+  border: 2px solid #000;
+  cursor: pointer;
+}
+
+.color-palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 10px;
+  background: #fff;
+  border: 2px inset #c0c0c0;
+  max-width: 300px;
+}
+
+.color-swatch {
+  width: 25px;
+  height: 25px;
+  border: 1px solid #000;
+  cursor: pointer;
+}
+
+.canvas-container {
+  background: white;
+  border: 2px inset #c0c0c0;
+  overflow: auto;
+  max-height: 400px;
+}
+
+#paint-canvas {
+  display: block;
+  background: white;
+  cursor: crosshair;
+}
+
+/* GALLERY WINDOW STYLES - SCROLLABLE WITH PERFECT SQUARES */
+#gallery .content {
+  max-height: 550px;
+  overflow-y: auto;
+  padding-right: 15px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.gallery-item {
+  aspect-ratio: 1/1;
+  background: #f0f0f0;
+  border: 3px solid #ccc;
+  border-radius: 5px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: transform 0.2s ease;
+  cursor: pointer;
+}
+
+.gallery-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.gallery-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* PHOTO VIEWER WINDOW - with panning */
+#photo-viewer {
+  width: 800px;
+  height: 600px;
+  display: none;
+  position: absolute;
+  top: 50px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+}
+
+.photo-viewer-content {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.photo-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  overflow: hidden;
+  position: relative;
+  cursor: grab;
+}
+
+.photo-container.grabbing {
+  cursor: grabbing;
+}
+
+#photo-viewer-img {
+  max-width: 100%;
+  max-height: 100%;
+  transition: transform 0.3s ease;
+  cursor: grab;
+  position: relative;
+}
+
+.photo-controls {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 15px;
+  background: #e0e0e0;
+  border-top: 2px solid #000;
+}
+
+.photo-btn {
+  padding: 8px 20px;
+  background: #f0f0f0;
+  border: 2px outset #c0c0c0;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  min-width: 100px;
+}
+
+.photo-btn:hover {
+  background: #fff;
+}
+
+/* ACTIVITIES FOLDER STYLES */
+.folder-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  padding: 20px;
+}
+
+.folder-item {
+  text-align: center;
+  cursor: pointer;
+  padding: 20px 10px;
+  border: 3px outset #c0c0c0;
+  background: #c0c0c0;
+  transition: all 0.2s ease;
+  border-radius: 5px;
+}
+
+.folder-item:hover {
+  background: #e0e0e0;
+  border: 3px inset #c0c0c0;
+  transform: translateY(-3px);
+}
+
+.folder-icon {
+  font-size: 48px;
+  margin-bottom: 10px;
+}
+
+.folder-label {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+/* CHEESE TAC TOE GAME STYLES */
+#cheesetactoe-game .content {
+  background: #fffee0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.game-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  padding: 15px;
+}
+
+.screen {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+.game-title {
+  font-size: 36px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 30px;
+  color: #8B4513;
+  text-shadow: 1px 1px 0 #FFD700;
+}
+
+.game-title .cheese {
+  color: #FFD700;
+}
+
+.game-title .mouse {
+  color: #696969;
+}
+
+.menu-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 180px;
+}
+
+.selection-container {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  align-items: center;
+}
+
+.side-selection {
+  display: flex;
+  gap: 30px;
+}
+
+.side-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 15px;
+  border: 3px outset #c0c0c0;
+  background: #e0e0e0;
+  transition: all 0.2s ease;
+  min-width: 110px;
+  border-radius: 8px;
+}
+
+.side-option:hover {
+  background: #f0f0f0;
+  transform: translateY(-2px);
+}
+
+.side-option.selected {
+  border: 3px inset #c0c0c0;
+  background: #FFD700;
+}
+
+.side-icon {
+  font-size: 48px;
+}
+
+.side-label {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.difficulty-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+.difficulty-label {
+  font-size: 16px;
+  font-weight: bold;
+  color: #8B4513;
+}
+
+.difficulty-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.diff-btn {
+  padding: 8px 16px;
+  border: 2px outset #c0c0c0;
+  background: #e0e0e0;
+  cursor: pointer;
+  font-weight: bold;
+  min-width: 90px;
+  border-radius: 5px;
+}
+
+.diff-btn:hover {
+  background: #f0f0f0;
+}
+
+.diff-btn.selected {
+  border: 2px inset #c0c0c0;
+  background: #c0c0c0;
+}
+
+.ez-btn { 
+  color: #008000;
+  background: #e8f5e8;
+}
+.mid-btn { 
+  color: #ff9900;
+  background: #fff5e8;
+}
+.xtreem-btn { 
+  color: #cc0000;
+  background: #ffe8e8;
+}
+
+.play-btn {
+  margin-top: 25px;
+  padding: 12px 30px;
+  font-size: 20px;
+  font-weight: bold;
+  border: 3px outset #008000;
+  background: #00cc00;
+  color: white;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.play-btn:hover {
+  background: #00ee00;
+  transform: translateY(-1px);
+}
+
+.play-btn:disabled {
+  background: #808080;
+  border: 3px outset #808080;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 8px 15px;
+  background: #8B4513;
+  color: #FFD700;
+  font-weight: bold;
+  font-size: 16px;
+  border-radius: 5px;
+}
+
+.score-display {
+  display: flex;
+  gap: 20px;
+}
+
+.score-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.score-icon {
+  font-size: 20px;
+}
+
+.turn-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  background: #FFD700;
+  color: #8B4513;
+  border: 2px outset #c0c0c0;
+  border-radius: 5px;
+}
+
+.turn-indicator.blink {
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.board-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 8px;
+  width: 280px;
+  height: 280px;
+  margin: 15px 0;
+  background: #8B4513;
+  padding: 8px;
+  border-radius: 8px;
+}
+
+.cell {
+  background: #FFF8DC;
+  border: 3px outset #DEB887;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-radius: 5px;
+}
+
+.cell:hover {
+  background: #FFEBCD;
+  transform: scale(1.03);
+}
+
+.cell.win-flash {
+  animation: winFlash 0.4s 3;
+}
+
+@keyframes winFlash {
+  0%, 100% { background: #FFF8DC; }
+  50% { background: #90EE90; }
+}
+
+.cell.lose-flash {
+  animation: loseFlash 0.4s 3;
+}
+
+@keyframes loseFlash {
+  0%, 100% { background: #FFF8DC; }
+  50% { background: #FFB6C1; }
+}
+
+.cell.draw-flash {
+  animation: drawFlash 0.4s 3;
+}
+
+@keyframes drawFlash {
+  0%, 100% { background: #FFF8DC; }
+  50% { background: #FFFFE0; }
+}
+
+.game-buttons {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.action-btn {
+  padding: 12px 25px;
+  font-size: 16px;
+  font-weight: bold;
+  border: 3px outset #c0c0c0;
+  background: #e0e0e0;
+  cursor: pointer;
+  min-width: 130px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.action-btn:hover {
+  background: #f0f0f0;
+  transform: translateY(-1px);
+}
+
+.play-again-btn {
+  border: 3px outset #008000;
+  background: #00cc00;
+  color: white;
+}
+
+.menu-btn {
+  border: 3px outset #8B4513;
+  background: #D2691E;
+  color: white;
+}
+
+.result-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+}
+
+.result-icon {
+  font-size: 80px;
+  animation: celebrate 1s infinite;
+}
+
+@keyframes celebrate {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.result-title {
+  font-size: 36px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.win-title { 
+  color: #008000;
+  text-shadow: 1px 1px 0 #90EE90;
+}
+.lose-title { 
+  color: #cc0000;
+  text-shadow: 1px 1px 0 #FFB6C1;
+}
+.draw-title { 
+  color: #ff9900;
+  text-shadow: 1px 1px 0 #FFFFE0;
+}
+
+.result-message {
+  font-size: 20px;
+  text-align: center;
+  margin-bottom: 15px;
+  color: #8B4513;
+}
+
+.final-score {
+  font-size: 28px;
+  font-weight: bold;
+  margin: 15px 0;
+  color: #8B4513;
+}
+
+/* TASKBAR - bottom bar thingy */
+#taskbar {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 48px;
+  background: linear-gradient(to bottom, #245edc, #1a4ec9);
+  border-top: 2px solid #4a7fff;
+  display: flex;
+  align-items: center;
+  padding: 6px;
+  gap: 8px;
+  z-index: 1000;
+  cursor: default;
+}
+
+#start-btn {
+  height: 34px;
+  padding: 0 18px;
+  font-weight: bold;
+  border: 2px outset #ffcc00;
+  background: linear-gradient(to bottom, #32cd32, #228b22);
+  cursor: pointer;
+  color: white;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+#start-btn:hover {
+  background: linear-gradient(to bottom, #3cdf3c, #2a9b2a);
+  border: 2px inset #ffcc00;
+}
+
+#taskbar-windows {
+  flex: 1;
+  display: flex;
+  gap: 6px;
+}
+
+.taskbar-btn {
+  height: 34px;
+  padding: 0 12px;
+  border: 2px outset #c0c0c0;
+  background: linear-gradient(to bottom, #e0e0e0, #c0c0c0);
+  cursor: pointer;
+  font-size: 13px;
+  min-width: 120px;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.taskbar-btn:hover {
+  background: linear-gradient(to bottom, #f0f0f0, #d0d0d0);
+}
+
+.taskbar-btn.active {
+  border: 2px inset #c0c0c0;
+  background: #a0a0a0;
+}
+
+#taskbar-clock {
+  min-width: 100px;
+  text-align: center;
+  background: rgba(0,0,0,0.2);
+  padding: 5px 10px;
+  border-radius: 3px;
+  font-size: 14px;
+  color: white;
+}
+
+/* START MENU - FIXED BLACK TEXT */
+#start-menu {
+  position: absolute;
+  bottom: 48px;
+  left: 6px;
+  width: 280px;
+  background: linear-gradient(to right, #1a4ec9, #245edc);
+  border: 2px solid #4a7fff;
+  display: none;
+  z-index: 9999;
+  box-shadow: 3px 3px 10px rgba(0,0,0,0.3);
+  cursor: default;
+}
+
+#start-menu header {
+  background: linear-gradient(to right, #0a246a, #1e40af);
+  color: white;
+  padding: 12px;
+  font-size: 18px;
+  font-weight: bold;
+  border-bottom: 2px solid #4a7fff;
+}
+
+#start-search {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  background: rgba(255,255,255,0.9);
+  font-size: 14px;
+  outline: none;
+  border-bottom: 1px solid #ccc;
+  cursor: text;
+  color: #000;
+}
+
+#start-search::placeholder {
+  color: #666;
+}
+
+#start-list {
+  max-height: 240px;
+  overflow-y: auto;
+  background: white;
+}
+
+.start-item {
+  padding: 10px 12px;
+  cursor: pointer;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  -webkit-user-select: none;
+  user-select: none;
+  color: #000;
+}
+
+.start-item:hover {
+  background: #0a246a;
+  color: white;
+}
+
+.start-icon {
+  font-size: 20px;
+}

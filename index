@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Gab's Portfolio</title>
+<link rel="icon" type="image/png" href="https://i.imgur.com/kwxFJx5.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+<!-- BOOT SCREEN -->
+<div id="boot-screen">
+  <div class="boot-logo">
+    <h1>GABRIEL'S PORTFOLIO</h1>
+  </div>
+  
+  <div class="boot-progress">
+    <div class="boot-progress-bar"></div>
+  </div>
+  
+  <div class="boot-message">Starting up...</div>
+  
+  <div class="boot-footer">
+    © 2026 made by gab
+  </div>
+</div>
+
+<!-- DESKTOP -->
+<div id="desktop">
+  
+  <!-- ICON GRID (Left side - 5 rows, 2 columns) -->
+  <div id="icon-grid">
+    <div class="icon" onclick="openWin('about')">
+      👤<span>About Me</span>
+    </div>
+    <div class="icon" onclick="openWin('resume')">
+      📄<span>Resume</span>
+    </div>
+    <div class="icon" onclick="openWin('education')">
+      🎓<span>Education</span>
+    </div>
+    <div class="icon" onclick="openWin('links')">
+      🔗<span>Links</span>
+    </div>
+    <!-- Gallery moved up -->
+    <div class="icon" onclick="openWin('gallery')">
+      🖼️<span>Gallery</span>
+    </div>
+    <!-- FAQs -->
+    <div class="icon" onclick="openWin('faq')">
+      ℹ️<span>FAQs</span>
+    </div>
+    <!-- Empty spot -->
+    <div class="icon" style="visibility: hidden;">
+      📸<span>Gallery</span>
+    </div>
+  </div>
+
+  <!-- ACTIVITIES ICON (Bottom left) -->
+  <div class="icon" id="activities-icon" onclick="openWin('activities-folder')">
+    📁<span>Activities</span>
+  </div>
+
+  <!-- SETTINGS ICON (Bottom right) -->
+  <div class="icon" id="settings-icon" onclick="openWin('settings')">
+    ⚙️<span>Settings</span>
+  </div>
+
+  <!-- ============ WINDOWS ============ -->
+  
+  <!-- ABOUT ME WINDOW -->
+  <div class="window" id="about">
+    <div class="title-bar">
+      <span>About Me</span>
+      <div class="title-buttons">
+        <button class="min-btn" onclick="minimizeWin('about')">_</button>
+        <button class="close-btn" onclick="closeWin('about')">X</button>
+      </div>
+    </div>
+    <div class="content">
+      <div style="display: flex; gap: 25px; margin-bottom: 20px;">
+        <!-- PROFILE PICTURE AREA -->
+        <div style="text-align: center; flex-shrink: 0;">
+          <div style="width: 150px; height: 150px; border-radius: 50%; background: #ccc; margin-bottom: 10px; overflow: hidden; border: 4px solid #000080;">
+            <img id="profile-pic" src="https://i.imgur.com/fpIA402.png" alt="Your Picture" style="width: 100%; height: 100%; object-fit: cover;">
+          </div>
+        </div>
+        
+        <!-- BIO INFO -->
+        <div>
+          <h2 style="color: #000080; margin-bottom: 10px; font-size: 24px;">Gabriel Torres</h2>
+          <p style="font-size: 16px; margin-bottom: 8px;"><strong>PH-based student / creative</strong></p>
+          
+          <p style="font-size: 16px; margin-bottom: 15px;">I’m an architecture college student and multidisciplinary creative working across graphic design, video editing, multimedia, music composition, and coding. My work explores the relationship between structure and emotion, blending visuals, motion, sound, and logic to create expressive, modern pieces. You can call me Gato, Gumball, or Gab.</p>
+          
+          <ul style="font-size: 16px; padding-left: 20px;">
+            <li>Create <strong>hand-drawn pictures</strong></li>
+            <li>Create <strong>graphics</strong> about anything</li>
+            <li>Make stuff I find interesting</li>
+          </ul>
+      <p style="font-size: 16px; margin-bottom: 15px;"> </p>
+      <p style="font-size: 16px; margin-bottom: 15px;">Contact me: gabtorresworks@gmail.com</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESUME WINDOW -->
+  <div class="window" id="resume">
+    <div class="title-bar">
+      <span>Resume</span>
+      <div class="title-buttons">
+        <button class="min-btn" onclick="minimizeWin('resume')">_</button>
+        <button class="close-btn" onclick="closeWin('resume')">X</button>
+      </div>
+    </div>
+    <div class="content">
+      <h2 style="color: #000080; margin-bottom: 20px; font-size: 24px;">Experience</h2>
+      <div style="margin-bottom: 25px;">
+        <h3 style="color: #0a246a; font-size: 20px; margin-bottom: 8px;">Graphic Designer</h3>
+        <p style="font-size: 16px; color: #666; margin-bottom: 5px;">2024 - Present</p>
+        <p style="font-size: 16px;">Making posters for MZK music studio</p>
+      </div>
+      
+      <div style="margin-bottom: 25px;">
+        <h3 style="color: #0a246a; font-size: 20px; margin-bottom: 8px;">Video Editor</h3>
+        <p style="font-size: 16px; color: #666; margin-bottom: 5px;">2020 - Present</p>
+        <p style="font-size: 16px;">Making hopecore edits on Instagram</p>
+      </div>
+      
+      <h2 style="color: #000080; margin-bottom: 15px; font-size: 24px;">Skills:</h2>
+      <p style="font-size: 16px; margin-bottom: 10px;">• Social media graphics</p>
+      <p style="font-size: 16px; margin-bottom: 10px;">• Communication</p>
+      <p style="font-size: 16px; margin-bottom: 10px;">• Music Production</p>
+      <p style="font-size: 16px;">• Content Creation</p>
+    </div>
+  </div>
+
+  <!-- EDUCATION WINDOW -->
+  <div class="window" id="education">
+    <div class="title-bar">
+      <span>Education</span>
+      <div class="title-buttons">
+        <button class="min-btn" onclick="minimizeWin('education')">_</button>
+        <button class="close-btn" onclick="closeWin('education')">X</button>
+      </div>
+    </div>
+    <div class="content">
+      <h2 style="color: #000080; margin-bottom: 20px; font-size: 24px;">Educational Background</h2>
+      <div style="margin-bottom: 25px;">
+        <h3 style="color: #0a246a; font-size: 20px; margin-bottom: 8px;">Bachelor of Science in Architecture</h3>
+        <p style="font-size: 16px; color: #666; margin-bottom: 5px;">De La Salle University - Dasmarinas</p>
+        <p style="font-size: 16px; color: #666;">2023 - present</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- LINKS WINDOW -->
+  <div class="window" id="links">
+    <div class="title-bar">
+      <span>Links</span>
+      <div class="title-buttons">
+        <button class="min-btn" onclick="minimizeWin('links')">_</button>
+        <button class="close-btn" onclick="closeWin('links')">X</button>
+      </div>
+    </div>
+    <div class="content">
+      <h2 style="color: #000080; margin-bottom: 20px; font-size: 24px;">Important Links</h2>
+      
+      <div style="display: flex; flex-direction: column; gap: 15px;">
+        <div style="display: flex; align-items: center; gap: 15px;">
+          <div style="font-size: 32px;">▶️</div>
+          <div>
+            <p style="font-size: 18px; font-weight: bold; margin-bottom: 3px;">YouTube</p>
+            <a href="https://www.youtube.com/@roadsidetrash" target="_blank" style="font-size: 16px; color: #0a246a; text-decoration: none;">
+              https://www.youtube.com/@roadsidetrash
+            </a>
+          </div>
+        </div>
+        
+        <div style="display: flex; align-items: center; gap: 15px;">
+          <div style="font-size: 32px;">✕</div>
+          <div>
+            <p style="font-size: 18px; font-weight: bold; margin-bottom: 3px;">Twitter/X</p>
+            <a href="https://x.com/gummmbaaallll" target="_blank" style="font-size: 16px; color: #0a246a; text-decoration: none;">
+              https://x.com/gummmbaaallll
+            </a>
+          </div>
+        </div>
+        
+        <div style="display: flex; align-items: center; gap: 15px;">
+          <div style="font-size: 32px;">📸</div>
+          <div>
+            <p style="font-size: 18px; font-weight: bold; margin-bottom: 3px;">Art</p>
+            <a href="https://www.instagram.com/gums.art/" target="_blank" style="font-size: 16px; color: #0a246a; text-decoration: none;">
+              https://www.instagram.com/gums.art/
+            </a>
+          </div>
+        </div>
+        
+        <div style="display: flex; align-items: center; gap: 15px;">
+          <div style="font-size: 32px;">📸</div>
+          <div>
+            <p style="font-size: 18px; font-weight: bold; margin-bottom: 3px;">Pubmat</p>
+            <a href="https://www.instagram.com/fuzz.type/" target="_blank" style="font-size: 16px; color: #0a246a; text-decoration: none;">
+              https://www.instagram.com/fuzz.type/
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACTIVITIES FOLDER WINDOW (UPDATED: Only 2 activities) -->
+  <div class="window" id="activities-folder">
+    <div class="title-bar">
+      <span>Activities</span>
+      <div class="title-buttons">
+        <button class="min-btn" onclick="minimizeWin('activities-folder')">_</button>
+        <button class="close-btn" onclick="closeWin('activities-folder')">X</button>
+      </div>
+    </div>
+    <div class="content">
+      <div class="folder-grid">
+        <div class="folder-item" onclick="openWin('cheesetactoe-game')">
+          <div class="folder-icon">🧀</div>
+          <div class="folder-label">CheeseTacToe</div>
+        </div>
+        
+        <div class="folder-item" onclick="openWin('paint')">
+          <div class="folder-icon">🎨</div>
+          <div class="folder-label">DoodleDoo</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOODLEDO (PAINT) WINDOW -->
+  <div class="window" id="paint">
+    <div class="title-bar">
+      <span>DoodleDo - Untitled</span>
+      <div class="title-buttons">
+        <button class="min-btn" onclick="minimizeWin('paint')">_</button>
+        <button class="close-btn" onclick="closeWin('paint')">X</button>
+      </div>
+    </div>
+    <div class="content">
+      <div class="paint-toolbar">
+        <!-- Tools -->
+        <button class="tool-btn active" onclick="selectTool('brush')">
+          🖌️ Brush
+        </button>
+        <button class="tool-btn" onclick="selectTool('eraser')">
+          🧽 Eraser
+        </button>
+        <button class="tool-btn" onclick="selectTool('bucket')">
+          🪣 Fill
+        </button>
+        
+        <!-- Brush/Eraser Size -->
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span>Size:</span>
+          <input type="range" min="1" max="50" value="5" class="tool-slider" id="brush-size">
+          <span id="brush-size-value">5</span>
+        </div>
+        
+        <!-- Color Picker -->
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span>Color:</span>
+          <input type="color" id="color-picker" value="#000000" style="width: 40px; height: 30px;">
+          <div class="tool-color" id="current-color" style="background: #000000;"></div>
+        </div>
+        
+        <!-- Clear Canvas -->
+        <button class="tool-btn" onclick="clearCanvas()">
+          🗑️ Clear
+        </button>
+      </div>
+      
+      <!-- Color Palette -->
+      <div class="color-palette">
+        <div class="color-swatch" style="background: #000000;" onclick="selectColor('#000000')"></div>
+        <div class="color-swatch" style="background: #ff0000;" onclick="selectColor('#ff0000')"></div>
+        <div class="color-swatch" style="background: #00ff00;" onclick="selectColor('#00ff00')"></div>
+        <div class="color-swatch" style="background: #0000ff;" onclick="selectColor('#0000ff')"></div>
+        <div class="color-swatch" style="background: #ffff00;" onclick="selectColor('#ffff00')"></div>
+        <div class="color-swatch" style="background: #ff00ff;" onclick="selectColor('#ff00ff')"></div>
+        <div class="color-swatch" style="background: #00ffff;" onclick="selectColor('#00ffff')"></div>
+        <div class="color-swatch" style="background: #ff8000;" onclick="selectColor('#ff8000')"></div>
+        <div class="color-swatch" style="background: #8000ff;" onclick="selectColor('#8000ff')"></div>
+        <div class="color-swatch" style="background: #0080ff;" onclick="selectColor('#0080ff')"></div>
+        <div class="color-swatch" style="background: #ff0080;" onclick="selectColor('#ff0080')"></div>
+        <div class="color-swatch" style="background: #80ff00;" onclick="selectColor('#80ff00')"></div>
+        <div class="color-swatch" style="background: #ffffff; border: 1px solid #ccc;" onclick="selectColor('#ffffff')"></div>
+        <div class="color-swatch" style="background: #808080;" onclick="selectColor('#808080')"></div>
+        <div class="color-swatch" style="background: #c0c0c0;" onclick="selectColor('#c0c0c0')"></div>
+        <div class="color-swatch" style="background: #400000;" onclick="selectColor('#400000')"></div>
+        <div class="color-swatch" style="background: #004000;" onclick="selectColor('#004000')"></div>
+        <div class="color-swatch" style="background: #000040;" onclick="selectColor('#000040')"></div>
+      </div>
+      
+      <!-- Canvas -->
+      <div class="canvas-container" style="margin-top: 15px;">
+        <canvas id="paint-canvas" width="640" height="480"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHEESE TAC TOE GAME WINDOW -->
+  <div class="window" id="cheesetactoe-game">
+    <div class="title-bar">
+      <span>CheeseTacToe</span>
+      <div class="title-buttons">
+        <button class="min-btn" onclick="minimizeWin('cheesetactoe-game')">_</button>
+        <button class="close-btn" onclick="closeWin('cheesetactoe-game')">X</button>
+      </div>
+    </div>
+    <div class="content">
+      <div class="game-container">
+        <!-- MENU SCREEN -->
+        <div id="menu-screen" class="screen">
+          <div class="game-title">
+            <span class="cheese">CHEESE</span> <span class="mouse">TAC TOE</span>
+          </div>
+          <div class="menu-buttons">
+            <button class="action-btn play-again-btn" onclick="goToSelectScreen()">START GAME</button>
+            <button class="action-btn menu-btn" onclick="closeWin('cheesetactoe-game')">EXIT</button>
+          </div>
+        </div>
+
+        <!-- SELECT SCREEN -->
+        <div id="select-screen" class="screen" style="display: none;">
+          <div class="selection-container">
+            <div class="game-title" style="font-size: 24px; margin-bottom: 15px;">CHOOSE YOUR SIDE</div>
+            
+            <div class="side-selection">
+              <div class="side-option" onclick="selectSide('cheese')" id="cheese-option">
+                <div class="side-icon">🧀</div>
+                <div class="side-label">CHEESE</div>
+              </div>
+              <div class="side-option" onclick="selectSide('mouse')" id="mouse-option">
+                <div class="side-icon">🐭</div>
+                <div class="side-label">MOUSE</div>
+              </div>
+            </div>
+
+            <div class="difficulty-container">
+              <div class="difficulty-label">DIFFICULTY:</div>
+              <div class="difficulty-buttons">
+                <button class="diff-btn ez-btn" onclick="selectDifficulty('ez')">EZ</button>
+                <button class="diff-btn mid-btn" onclick="selectDifficulty('mid')">MID</button>
+                <button class="diff-btn xtreem-btn" onclick="selectDifficulty('xtreem')">XTREEM</button>
+              </div>
+            </div>
+
+            <button id="play-btn" class="play-btn" onclick="startGame()" disabled>PLAY!</button>
+          </div>
+        </div>
+
+        <!-- GAME SCREEN -->
+        <div id="game-screen" class="screen" style="display: none;">
+          <div class="game-header">
+            <div class="score-display">
+              <div class="score-item">
+                <span class="score-icon" id="player-icon">🧀</span>
+                <span id="player-score">0</span>
+              </div>
+              <div class="score-item">
+                <span class="score-icon" id="bot-icon">🐭</span>
+                <span id="bot-score">0</span>
+              </div>
+            </div>
+            <div class="turn-indicator" id="turn-indicator">
+              <span id="turn-icon">🧀</span>
+              <span id="turn-text">Your turn</span>
+            </div>
+          </div>
+
+          <div class="board-container">
+            <div class="board" id="game-board">
+              <!-- Cells will be generated by JavaScript -->
+            </div>
+          </div>
+        </div>
+
+        <!-- RESULT SCREEN -->
+        <div id="result-screen" class="screen" style="display: none;">
+          <div class="result-container">
+            <div class="result-icon" id="result-icon">🎉</div>
+            <div class="result-title" id="result-title">VICTORY!</div>
+            <div class="result-message" id="result-message">Cheese defeats Mouse!</div>
+            <div class="final-score" id="final-score">3 - 1</div>
+            
+            <div class="game-buttons">
+              <button class="action-btn play-again-btn" onclick="playAgain()">PLAY AGAIN</button>
+              <button class="action-btn menu-btn" onclick="quitToMenu()">MENU</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ WINDOW (SCROLLABLE) -->
+  <div class="window" id="faq">
+    <div class="title-bar">
+      <span>Frequently Asked Questions</span>
+      <div class="title-buttons">
+        <button class="min-btn" onclick="minimizeWin('faq')">_</button>
+        <button class="close-btn" onclick="closeWin('faq')">X</button>
+      </div>
+    </div>
+    <div class="content">
+      <div class="faq-item">
+        <div class="faq-question">What services do you offer?</div>
+        <div class="faq-answer">
+          I offer graphic design services including branding, posters, social media graphics, layouts, and basic visual content design.
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question">How can I contact you?</div>
+        <div class="faq-answer">
+          You can reach me through my email or social media links listed on this portfolio.
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question">Can you work with a client's ideas or references?</div>
+        <div class="faq-answer">
+           Absolutely. I enjoy collaborating and turning client ideas or references into clean, effective designs.
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question">Do you accept freelance or commission work?</div>
+        <div class="faq-answer">
+          Yes, I'm open to freelance projects and commissions depending on availability.
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question">Are revisions included?</div>
+        <div class="faq-answer">
+          Yes, reasonable revisions are included to ensure the final design meets expectations.
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question">Do you have knowledge in coding?</div>
+        <div class="faq-answer">
+          Yes! I do in fact have intermediate level knowledge in coding.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GALLERY WINDOW -->
+  <div class="window" id="gallery">
+    <div class="title-bar">
+      <span>Gallery</span>
+      <div class="title-buttons">
+        <button class="min-btn" onclick="minimizeWin('gallery')">_</button>
+        <button class="close-btn" onclick="closeWin('gallery')">X</button>
+      </div>
+    </div>
+    <div class="content">
+      <h2 style="color: #000080; margin-bottom: 20px; font-size: 24px;">Photo Gallery</h2>
+      <p style="font-size: 16px; margin-bottom: 20px; color: #666;">
+        Click any image to view larger
+      </p>
+      
+      <div class="gallery-grid">
+        <!-- YOUR 5 IMAGES -->
+        <div class="gallery-item" onclick="openPhotoViewer('https://i.imgur.com/wMLnFG9.jpeg')">
+          <img src="https://i.imgur.com/wMLnFG9.jpeg" alt="Image 1" class="gallery-img">
+        </div>
+        
+        <div class="gallery-item" onclick="openPhotoViewer('https://i.imgur.com/vy4lgbU.jpeg')">
+          <img src="https://i.imgur.com/vy4lgbU.jpeg" alt="Image 2" class="gallery-img">
+        </div>
+        
+        <div class="gallery-item" onclick="openPhotoViewer('https://i.imgur.com/1O7SFlT.jpeg')">
+          <img src="https://i.imgur.com/1O7SFlT.jpeg" alt="Image 3" class="gallery-img">
+        </div>
+        
+        <div class="gallery-item" onclick="openPhotoViewer('https://i.imgur.com/Hy9m8kn.jpeg')">
+          <img src="https://i.imgur.com/Hy9m8kn.jpeg" alt="Image 4" class="gallery-img">
+        </div>
+        
+        <div class="gallery-item" onclick="openPhotoViewer('https://i.imgur.com/BgISKy1.jpeg')">
+          <img src="https://i.imgur.com/BgISKy1.jpeg" alt="Image 5" class="gallery-img">
+        </div>
+        
+        <!-- INSTAGRAM LINK SQUARE -->
+        <div class="gallery-item" onclick="window.open('https://www.instagram.com/fuzz.type/', '_blank')" 
+             style="cursor: pointer; background: linear-gradient(45deg, #405DE6, #5851DB, #833AB4, #C13584, #E1306C, #FD1D1D);">
+          <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; color: white; text-align: center;">
+            <div style="font-size: 48px; margin-bottom: 15px;">📸</div>
+            <div style="font-size: 18px; font-weight: bold;">Instagram</div>
+            <div style="font-size: 14px; margin-top: 5px;">@fuzz.type</div>
+            <div style="font-size: 12px; margin-top: 10px; opacity: 0.9;">Click to view →</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHOTO VIEWER WINDOW -->
+  <div class="window" id="photo-viewer">
+    <div class="title-bar">
+      <span>Photo Viewer</span>
+      <div class="title-buttons">
+        <button class="close-btn" onclick="closeWin('photo-viewer')">X</button>
+      </div>
+    </div>
+    <div class="photo-viewer-content">
+      <div class="photo-container" id="photo-container">
+        <img id="photo-viewer-img" src="" alt="Full size photo">
+      </div>
+      <div class="photo-controls">
+        <button class="photo-btn" onclick="zoomOut()">− Zoom Out</button>
+        <button class="photo-btn" onclick="resetZoom()">Reset</button>
+        <button class="photo-btn" onclick="zoomIn()">+ Zoom In</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETTINGS WINDOW (ENHANCED) -->
+  <div class="window" id="settings">
+    <div class="title-bar">
+      <span>Settings</span>
+      <div class="title-buttons">
+        <button class="min-btn" onclick="minimizeWin('settings')">_</button>
+        <button class="close-btn" onclick="closeWin('settings')">X</button>
+      </div>
+    </div>
+    <div class="settings-content">
+      <div class="settings-section">
+        <h3>Display Settings</h3>
+        <div class="setting-item">
+          <div class="setting-label">Brightness</div>
+          <div class="slider-container">
+            <input type="range" min="0" max="100" value="50" class="slider" id="brightness-slider">
+          </div>
+          <div class="value-display" id="brightness-value">100%</div>
+        </div>
+        
+        <div class="setting-item">
+          <div class="setting-label">Contrast</div>
+          <div class="slider-container">
+            <input type="range" min="50" max="150" value="100" class="slider" id="contrast-slider">
+          </div>
+          <div class="value-display" id="contrast-value">100%</div>
+        </div>
+      </div>
+      
+      <div class="settings-section">
+        <h3>Theme Settings</h3>
+        <div class="setting-item">
+          <div class="setting-label">Theme Mode</div>
+          <select id="theme-select" style="padding: 5px; border: 1px solid #ccc; font-size: 16px;">
+            <option value="default">Default Blue</option>
+            <option value="green">Green Theme</option>
+            <option value="purple">Purple Theme</option>
+            <option value="sunset">Sunset Theme</option>
+            <option value="pink">Pink Theme</option>
+            <option value="rainbow">Rainbow Theme</option>
+            <option value="dark">Dark Mode</option>
+          </select>
+        </div>
+        
+        <div class="setting-item">
+          <div class="setting-label">Icon Size</div>
+          <div class="slider-container">
+            <input type="range" min="80" max="150" value="120" class="slider" id="icon-size-slider">
+          </div>
+          <div class="value-display" id="icon-size-value">120px</div>
+        </div>
+      </div>
+      
+      <div class="settings-section">
+        <h3>Window Settings</h3>
+        <div class="setting-item">
+          <div class="setting-label">Window Transparency</div>
+          <div class="slider-container">
+            <input type="range" min="80" max="100" value="100" class="slider" id="transparency-slider">
+          </div>
+          <div class="value-display" id="transparency-value">100%</div>
+        </div>
+        
+        <div class="setting-item">
+          <div class="setting-label">Snap Windows</div>
+          <input type="checkbox" id="snap-windows" checked style="width: 20px; height: 20px;">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- START MENU -->
+  <div id="start-menu">
+    <header>Start</header>
+    <input id="start-search" placeholder="Search programs..." />
+    <div id="start-list"></div>
+  </div>
+
+  <!-- TASKBAR -->
+  <div id="taskbar">
+    <button id="start-btn">start</button>
+    <div id="taskbar-windows"></div>
+    <div id="taskbar-clock"></div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
